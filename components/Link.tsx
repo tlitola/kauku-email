@@ -8,13 +8,16 @@ export const Link: FC<{ variant?: 'inline' | 'button'; location?: 'left' | 'cent
 	variant = 'inline',
 	location = 'center',
 	...props
-}) =>
-	variant === 'button' ? (
+}) => {
+	const raw = (href || (typeof children === 'string' ? children : ''))?.trim();
+	const address = !raw ? undefined : /^(https?:\/\/|mailto:|tel:|\/|#)/i.test(raw) ? raw : `https://${raw}`;
+
+	return variant === 'button' ? (
 		<a
 			className={`block w-fit mb-md px-xl py-lg bg-primary text-white rounded font-bold cursor-pointer ${location === 'center' ? 'mx-auto' : location === 'right' ? 'ml-auto' : 'ml-0'} ${className ?? ''}`}
 			rel="noreferrer noopener"
 			target="_blank"
-			href={href}
+			href={address}
 			{...props}
 		>
 			{children}
@@ -24,12 +27,13 @@ export const Link: FC<{ variant?: 'inline' | 'button'; location?: 'left' | 'cent
 			className={`underline text-inherit ${className ?? ''}`}
 			rel="noreferrer noopener"
 			target="_blank"
-			href={href ?? 'https://' + children?.toString()}
+			href={address}
 			{...props}
 		>
 			{children}
 		</a>
 	);
+};
 
 export const Tel: FC<{ children: string }> = ({ children }) => (
 	<Link target="_self" href={`tel:${children}`}>

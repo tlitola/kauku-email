@@ -1,2 +1,4 @@
-.husky
-.eslintrc.json
+*
+!components/*
+!emails/*
+!stykes/*
